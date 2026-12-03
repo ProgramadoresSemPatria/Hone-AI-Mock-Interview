@@ -35,6 +35,9 @@ export default function InstallCta({
     align === "center" ? "items-center text-center" : "items-start text-left";
   const rowClass = align === "center" ? "justify-center" : "justify-start";
 
+  // Inside the native app shell there is nothing to install.
+  if (install.isNativeApp) return null;
+
   // Already running as an installed app.
   if (install.isInstalled) {
     return (

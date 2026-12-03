@@ -7,6 +7,8 @@
  * listening afterwards.
  */
 
+import { isNativeApp } from "@/features/pwa/native-app";
+
 export type PwaPlatform = "ios" | "android" | "desktop" | "other";
 
 export type InstallOutcome = "accepted" | "dismissed" | "unavailable";
@@ -37,6 +39,8 @@ export interface PwaInstallSnapshot {
   platform: PwaPlatform;
   /** iOS Safari, where install is manual: Share → "Add to Home Screen". */
   isIOSSafari: boolean;
+  /** Inside the Expo WebView shell (UA token HoneApp/). */
+  isNativeApp: boolean;
 }
 
 export const PWA_INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__honeInstallPrompt=e;});`;
@@ -46,6 +50,7 @@ const SERVER_SNAPSHOT: PwaInstallSnapshot = {
   isInstalled: false,
   platform: "other",
   isIOSSafari: false,
+  isNativeApp: false,
 };
 
 const INSTALLED_DISPLAY_MODES = [
@@ -83,7 +88,9 @@ function detectPlatform(): Pick<
 }
 
 function detectInstalled(): boolean {
-  if (installedViaEvent || navigator.standalone === true) return true;
+  if (installedViaEvent || navigator.standalone === true || isNativeApp()) {
+    return true;
+  }
   return INSTALLED_DISPLAY_MODES.some(
     (mode) => window.matchMedia(`(display-mode: ${mode})`).matches,
   );
@@ -95,6 +102,7 @@ function computeSnapshot(): PwaInstallSnapshot {
   return {
     canPrompt: deferredPrompt !== null && !isInstalled,
     isInstalled,
+    isNativeApp: isNativeApp(),
     ...platformInfo,
   };
 }
