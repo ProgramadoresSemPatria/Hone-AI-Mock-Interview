@@ -416,12 +416,7 @@ function ReviewSessionChatContent({ sessionId }: ReviewSessionChatProps) {
     void sendTurn(undefined);
   }
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const content = draft.trim();
-    if (!content) {
-      return;
-    }
+  function handleSubmit(content: string) {
     setDraft("");
     void sendTurn(content);
   }

@@ -1,7 +1,7 @@
 # State
 
-**Last Updated:** 2026-08-30  
-**Current Work:** Quick task 005 (snapshot resume name on interview) — automated tests passed; local migration applied. Quick task 006 (404 → dashboard + persist practice turns) — done; commit deferred. Review session recap — automated validation complete (UAT pending). Resume file preview — Validate found UI regression (`87784e9` Download-only vs spec View/PDF-tab). Resume TeX upload — automated validation complete (commits deferred).
+**Last Updated:** 2026-12-07  
+**Current Work:** LABS01-195 (code answer mode in the interview composer) — done on `LABS01-195-code-answer`, pending merge. Quick task 005 (snapshot resume name on interview) — automated tests passed; local migration applied. Quick task 006 (404 → dashboard + persist practice turns) — done; commit deferred. Review session recap — automated validation complete (UAT pending). Resume file preview — Validate found UI regression (`87784e9` Download-only vs spec View/PDF-tab). Resume TeX upload — automated validation complete (commits deferred).
 
 ---
 
@@ -207,6 +207,7 @@ _None_
 
 | # | Description | Date | Commit | Status |
 | --- | ---------- | ---- | ------ | ------ |
+| LABS01-195 | Code answer mode: `</>` toggle in the composer (monospace, Tab/Shift+Tab indent, Enter = newline, Ctrl/⌘+Enter sends); answer sent as a fenced block and rendered as code in chat, review, feedback and weak answers; pinned question ignores `?` inside code | 2026-12-07 | — | ✅ Done (unit tests; browser UAT pending) |
 | 006 | 404 CTA → `/dashboard`; persist practice turn count in localStorage | 2026-08-30 | — | ✅ Done (commit deferred; `/practice` UAT login-blocked) |
 | 005 | Snapshot CV name on interview session so resume delete does not relabel history | 2026-08-30 | 4d7d285 / 1a8e26f | ✅ Done |
 | 004 | SetNull owned FKs: resume delete and practice delete keep study data | 2026-08-29 | — | ✅ Done (commit deferred; browser UAT login-blocked) |

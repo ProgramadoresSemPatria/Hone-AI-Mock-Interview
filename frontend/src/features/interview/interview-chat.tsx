@@ -341,9 +341,7 @@ export function InterviewChat({ sessionId }: { sessionId: string }) {
     pendingHuman,
   ]);
 
-  function handleSend(e: React.FormEvent) {
-    e.preventDefault();
-    const content = draft.trim();
+  function handleSend(content: string) {
     setDraft("");
     void sendMessage(content);
   }
