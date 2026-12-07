@@ -87,6 +87,12 @@ export function InterviewChatInput({
    */
   function applyEdit(el: HTMLTextAreaElement, edit: TextEdit) {
     const expected = applyTextEdit(el.value, edit);
+    if (expected === el.value) {
+      // Nothing to change (e.g. Shift+Tab on an unindented line): keep the
+      // undo history clean and only move the caret.
+      el.setSelectionRange(edit.selectionStart, edit.selectionEnd);
+      return;
+    }
     el.setSelectionRange(edit.start, edit.end);
     const inserted =
       typeof document.execCommand === "function" &&
@@ -100,6 +106,12 @@ export function InterviewChatInput({
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    // Keys that confirm an IME composition (e.g. Enter picking a Japanese or
+    // Chinese candidate) belong to the IME: never send or edit on them.
+    // Safari reports the confirming Enter with isComposing false but
+    // keyCode 229.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+
     const el = event.currentTarget;
     const tabReleased = tabReleasedRef.current;
     tabReleasedRef.current = false;
@@ -134,11 +146,7 @@ export function InterviewChatInput({
       return;
     }
 
-    if (
-      event.key === "Enter" &&
-      !event.shiftKey &&
-      !event.nativeEvent.isComposing
-    ) {
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       applyEdit(
         el,
