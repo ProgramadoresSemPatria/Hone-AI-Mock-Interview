@@ -53,7 +53,7 @@ export function WeakAnswerCard({ item, onDelete }: WeakAnswerCardProps) {
             className={cn(
               "mt-1 space-y-2 leading-relaxed text-text-base [&_ol]:list-decimal [&_ol]:pl-4 [&_ul]:list-disc [&_ul]:pl-4",
               markdownClassName.codeOnMist,
-              "[&_code]:bg-mist-gray [&_pre]:bg-mist-gray",
+              "[&_code]:bg-mist-gray",
             )}
           >
             <ReactMarkdown remarkPlugins={[remarkBreaks]}>
