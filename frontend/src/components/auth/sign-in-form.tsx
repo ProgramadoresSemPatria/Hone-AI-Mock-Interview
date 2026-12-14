@@ -48,20 +48,29 @@ export default function SignInForm() {
   return (
     <section aria-labelledby="signin-title" className="manrope w-full">
       <form onSubmit={handleSubmit} aria-busy={isSubmitting}>
-        <h1
-          id="signin-title"
-          ref={headingRef}
-          tabIndex={-1}
-          className="text-[13px] font-bold uppercase tracking-[0.14em] text-primary-strong outline-none"
-        >
-          {copy.heading}
-        </h1>
-        <p className="mt-2 text-balance text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-text-strong min-[380px]:text-[2.125rem] lg:text-[2.75rem]">
-          {copy.headline}
-        </p>
-        <p className="mt-2.5 text-pretty text-[14px] leading-[1.45] text-text-base min-[380px]:text-[15px]">
-          {copy.valueLine}
-        </p>
+        {/* The copy sits over the bottom of the clip on phones: a soft frosted
+            band right behind it keeps it readable without washing out the
+            rest of the video. */}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-6 -bottom-48 -top-3 -z-10 bg-[#f3f0ea]/70 backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,#000_2.5rem)] lg:hidden"
+          />
+          <h1
+            id="signin-title"
+            ref={headingRef}
+            tabIndex={-1}
+            className="inline-block rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.14em] text-primary-strong outline-none backdrop-blur-sm"
+          >
+            {copy.heading}
+          </h1>
+          <p className="mt-2.5 text-balance text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-text-strong [text-shadow:0_0_22px_rgba(243,240,234,0.9),0_0_6px_rgba(243,240,234,0.8)] min-[380px]:text-[2.125rem] lg:text-[2.75rem]">
+            {copy.headline}
+          </p>
+          <p className="mt-2.5 text-pretty text-[14px] leading-[1.45] text-text-base [text-shadow:0_0_14px_rgba(243,240,234,0.95),0_0_4px_rgba(243,240,234,0.9)] min-[380px]:text-[15px]">
+            {copy.valueLine}
+          </p>
+        </div>
 
         <div className="mt-5 rounded-[1.75rem] border border-white/90 bg-white/75 p-3.5 shadow-[0_30px_70px_-34px_rgba(10,92,74,0.4)] backdrop-blur-xl">
           <div className="flex items-center gap-3 rounded-2xl bg-surface-soft/90 px-3 py-2">
