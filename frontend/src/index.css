@@ -387,10 +387,11 @@ html:has(.app-shell) body {
     --app-safe-bottom: 0px;
   }
 
-  /* Floating layers (toasts, the install banner) rise above the tab bar
-     (h-14 + hairline border). */
+  /* The tab bar's slot: the floating pill (h-14) plus its 0.5rem margins
+     above and below; the home indicator inset is added where it is used.
+     Floating layers (toasts, the install banner) rise above it. */
   html:has(.app-shell[data-tab-bar]) {
-    --app-tab-bar-height: calc(3.5rem + 1px);
+    --app-tab-bar-height: 4.5rem;
   }
 
   html:has(.app-shell[data-tab-bar]) .pwa-install-banner {
@@ -625,8 +626,8 @@ html:has(.app-shell) body {
       inset-inline: 0;
       bottom: 0;
       z-index: 30;
-      padding-inline: env(safe-area-inset-left, 0px)
-        env(safe-area-inset-right, 0px);
+      padding-inline: calc(1rem + env(safe-area-inset-left, 0px))
+        calc(1rem + env(safe-area-inset-right, 0px));
     }
   }
 
