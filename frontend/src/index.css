@@ -1082,3 +1082,10 @@ html:has(:where(.landing-canvas, .app-canvas)) body::before {
     transform: none;
   }
 }
+
+/* The dark sign-in screen: overscroll and the area behind the browser bars
+   show near-black instead of the white canvas. */
+html:has(.login-dark),
+html:has(.login-dark) body {
+  background: #080909;
+}
