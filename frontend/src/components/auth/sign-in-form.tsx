@@ -14,9 +14,9 @@ import { useKeepInView } from "@/features/auth/use-keep-in-view";
 import { useSiteLocale } from "@/features/site-locale/site-locale-provider";
 
 const inputClassName =
-  "manrope h-12 rounded-2xl border-white/15 bg-white/[0.07] px-4 text-base text-white shadow-none [color-scheme:dark] placeholder:text-white/45 focus-visible:border-[#5fd4bd] focus-visible:ring-4 focus-visible:ring-[#5fd4bd]/25 disabled:bg-white/5 disabled:text-white disabled:opacity-100 md:text-base";
+  "manrope h-12 rounded-2xl border-[#e3dbd1] bg-white/90 px-4 text-base text-text-strong shadow-[0_1px_0_rgba(23,19,17,0.03)] placeholder:text-[#8a827a] focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/20 disabled:bg-muted disabled:text-text-strong disabled:opacity-100 md:text-base";
 
-const labelClassName = "manrope text-[13px] font-semibold text-white/85";
+const labelClassName = "manrope text-[13px] font-semibold text-text-strong";
 
 export default function SignInForm() {
   const { login } = useAuth();
@@ -52,19 +52,19 @@ export default function SignInForm() {
           id="signin-title"
           ref={headingRef}
           tabIndex={-1}
-          className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#5fd4bd] outline-none"
+          className="text-[13px] font-bold uppercase tracking-[0.14em] text-primary-strong outline-none"
         >
           {copy.heading}
         </h1>
-        <p className="mt-2 text-balance text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-white min-[380px]:text-[2.125rem] lg:text-[2.75rem]">
+        <p className="mt-2 text-balance text-[1.875rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-text-strong min-[380px]:text-[2.125rem] lg:text-[2.75rem]">
           {copy.headline}
         </p>
-        <p className="mt-2.5 text-pretty text-[14px] leading-[1.45] text-white/70 min-[380px]:text-[15px]">
+        <p className="mt-2.5 text-pretty text-[14px] leading-[1.45] text-text-base min-[380px]:text-[15px]">
           {copy.valueLine}
         </p>
 
-        <div className="mt-5 rounded-[1.75rem] border border-white/10 bg-white/[0.06] p-3.5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl">
-          <div className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-2">
+        <div className="mt-5 rounded-[1.75rem] border border-white/90 bg-white/75 p-3.5 shadow-[0_30px_70px_-34px_rgba(10,92,74,0.4)] backdrop-blur-xl">
+          <div className="flex items-center gap-3 rounded-2xl bg-surface-soft/90 px-3 py-2">
             <Image
               src={borderlessIcon}
               alt=""
@@ -72,8 +72,8 @@ export default function SignInForm() {
               height={36}
               className="size-8 shrink-0 rounded-[9px]"
             />
-            <p className="text-[13px] leading-[1.15rem] text-white/70">
-              <span className="block font-semibold text-white">
+            <p className="text-[13px] leading-[1.15rem] text-text-muted">
+              <span className="block font-semibold text-text-strong">
                 {copy.accountTag}
               </span>
               {copy.description}
@@ -128,7 +128,7 @@ export default function SignInForm() {
             <Button
               type="submit"
               shape="pill"
-              className="!mt-4 h-[3.25rem] w-full border-primary bg-primary text-base font-semibold text-primary-foreground shadow-[0_18px_40px_-14px_rgba(11,139,115,0.9)] hover:border-[#0fa386] hover:bg-[#0fa386] focus-visible:ring-4 focus-visible:ring-[#5fd4bd]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080909] disabled:opacity-100"
+              className="!mt-4 h-[3.25rem] w-full border-primary bg-primary text-base font-semibold text-primary-foreground shadow-[0_14px_30px_-12px_rgba(11,139,115,0.55)] hover:border-primary-strong hover:bg-primary-strong focus-visible:ring-4 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-100"
               disabled={isSubmitting}
             >
               {isSubmitting ? copy.submitting : copy.submit}
@@ -136,13 +136,13 @@ export default function SignInForm() {
           </div>
         </div>
 
-        <p className="mt-3 text-center text-sm text-white/65">
+        <p className="mt-3 text-center text-sm text-text-muted">
           {copy.noAccount}{" "}
           <a
             href={env.NEXT_PUBLIC_BORDERLESS_SIGNUP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#5fd4bd] underline-offset-4 outline-none hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#5fd4bd]"
+            className="font-semibold text-primary-strong underline-offset-4 outline-none hover:underline focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-primary"
           >
             {copy.createAccount}
           </a>

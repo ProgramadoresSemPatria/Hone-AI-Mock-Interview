@@ -1,12 +1,5 @@
-import type { Viewport } from "next";
-
 import { getSiteLocale } from "@/features/site-locale/get-site-locale";
 import { SiteLocaleProvider } from "@/features/site-locale/site-locale-provider";
-
-// The dark sign-in screen tints the browser bars to match.
-export const viewport: Viewport = {
-  themeColor: "#080909",
-};
 
 export default async function LoginLayout({
   children,
