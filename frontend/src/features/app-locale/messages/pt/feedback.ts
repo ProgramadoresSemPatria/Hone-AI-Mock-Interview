@@ -40,7 +40,6 @@ export const feedback: FeedbackMessages = {
     "Escolha a avaliação de uma entrevista concluída para ver os detalhes e os tópicos gerados.",
   detail: {
     title: "Detalhes do feedback",
-    sourceResume: (resumeName: string) => `Currículo: ${resumeName}`,
     loading: "Carregando detalhes do feedback…",
     errorTitle: "Não foi possível carregar este feedback",
     errorFallback: "Não foi possível carregar os detalhes do feedback",

@@ -41,7 +41,6 @@ export const feedback = {
     "Choose a completed interview evaluation to review its details and generated topics.",
   detail: {
     title: "Feedback details",
-    sourceResume: (resumeName: string) => `Source CV: ${resumeName}`,
     loading: "Loading feedback details…",
     errorTitle: "We couldn't load this feedback",
     errorFallback: "Failed to load feedback details",
