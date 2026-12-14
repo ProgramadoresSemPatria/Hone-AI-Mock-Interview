@@ -34,11 +34,15 @@ const MORE_INDEX = TAB_ITEMS.length;
  * The pill's look. Kept in one place so a restyle touches only this map.
  */
 const PILL_STYLE = {
-  pill: "border border-white/10 bg-[#1f2020] shadow-[0_12px_32px_rgba(8,9,9,0.28),inset_0_1px_0_rgba(255,255,255,0.08)]",
-  blob: "bg-surface-inverse shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]",
-  active: "text-text-inverse",
-  idle: "text-text-inverse-muted hover:text-text-inverse",
-  focus: "focus-visible:ring-text-inverse/70",
+  // Frosted glass in the app's warm palette (index.css): the page shows
+  // through, blurred, as it scrolls behind the pill.
+  pill: "tab-pill-glass",
+  // A denser mint glass under the active tab, with the deep primary icon
+  // (well above 3:1 on it).
+  blob: "tab-pill-glass-blob",
+  active: "text-primary-strong",
+  idle: "text-text-base hover:text-text-strong",
+  focus: "focus-visible:ring-primary/60",
 };
 
 /**
