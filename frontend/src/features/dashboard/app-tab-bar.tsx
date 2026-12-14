@@ -82,10 +82,10 @@ type AppTabBarProps = {
  * tabs. "More" opens the drawer (Resumes, Profile, help, language, sign
  * out). Labels stay available to screen readers (visually hidden text).
  *
- * The outer `.app-tab-bar` is the slot the shell lays out (in flow in the
- * installed app, fixed in a browser tab; see index.css); it reserves the
- * pill's height, its margins and the home indicator inset, so content and
- * composers end above the pill. Hidden from md up, where the sidebar is
+ * The outer `.app-tab-bar` is a transparent slot over the bottom of the
+ * page (see index.css): content scrolls behind the pill, and the page pads
+ * its end by the slot (--app-tab-bar-space) so its last item and any
+ * composer end above the pill. Hidden from md up, where the sidebar is
  * always visible.
  */
 export function AppTabBar({
@@ -113,7 +113,7 @@ export function AppTabBar({
     <nav
       aria-label={t.shell.mainSections}
       data-tour="tour-mobile-menu"
-      className="app-tab-bar pointer-events-none flex shrink-0 justify-center bg-paper-white px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] md:hidden"
+      className="app-tab-bar pointer-events-none flex shrink-0 justify-center px-4 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] md:hidden"
     >
       <div
         data-tab-pill=""
