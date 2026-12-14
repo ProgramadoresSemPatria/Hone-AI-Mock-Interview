@@ -474,6 +474,11 @@ export const en = {
     submittingStatus: "Signing in, please wait.",
     noAccount: "Don't have a Borderless account?",
     createAccount: "Create account",
+    previewChip: {
+      label: "Feedback ready",
+      score: "8.4/10",
+      topic: "System design · Mid-level",
+    },
   },
   comingSoonDialog: {
     title: "The Hone app is coming soon",

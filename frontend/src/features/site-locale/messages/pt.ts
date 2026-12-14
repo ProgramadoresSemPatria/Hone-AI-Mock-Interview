@@ -477,6 +477,11 @@ export const pt: SiteMessages = {
     submittingStatus: "Entrando, aguarde.",
     noAccount: "Ainda não tem conta Borderless?",
     createAccount: "Criar conta",
+    previewChip: {
+      label: "Feedback pronto",
+      score: "8,4/10",
+      topic: "System design · Pleno",
+    },
   },
   comingSoonDialog: {
     title: "O app do Hone está chegando",
