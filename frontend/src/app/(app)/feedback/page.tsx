@@ -321,11 +321,11 @@ function FeedbackContent() {
           </h1>
           {!isMobileListOpen && selectedSession && (
             <p className="flex min-w-0 flex-1 items-baseline text-xs text-text-base lg:hidden">
-              <span className="min-w-0 truncate font-semibold text-ink-black">
+              <span className="shrink-0 font-semibold text-ink-black">
                 {selectedInfo?.title}
               </span>
-              <span className="shrink-0 whitespace-pre">
-                {` · ${selectedInfo?.subtitle}`}
+              <span className="min-w-0 truncate whitespace-pre">
+                {` · ${selectedInfo?.date}`}
               </span>
             </p>
           )}
