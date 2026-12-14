@@ -21,6 +21,7 @@ describe("buildSessionTitle", () => {
       NOW,
     );
     expect(result.title).toBe("Entrevista simulada · Pleno");
+    expect(result.date).toBe("9 de dez.");
     expect(result.subtitle).toBe("9 de dez. · 14:32 · 6 perguntas");
     expect(result.fullDate).toBe("9 de dez. de 2026, 14:32");
     expect(result.resumeLine).toBe("Currículo: maya-okafor-cv.pdf");

@@ -11,6 +11,8 @@ const TIME: Intl.DateTimeFormatOptions = {
 export type SessionTitle = {
   /** What the item is, e.g. "Mock interview · Mid". */
   title: string;
+  /** Short date for the collapsed phone row: "Dec 9". */
+  date: string;
   /** Short line for the list: "Dec 9 · 2:32 PM · 6 questions". */
   subtitle: string;
   /** Full date and time for the detail header: "Dec 9, 2026, 2:32 PM". */
@@ -58,6 +60,7 @@ export function buildSessionTitle(
 
   return {
     title: t.session.title(t.levels[session.level]),
+    date: day,
     subtitle: [day, time, questions].filter(Boolean).join(" · "),
     fullDate,
     questions,
