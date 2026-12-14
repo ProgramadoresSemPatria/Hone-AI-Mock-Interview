@@ -174,4 +174,57 @@ test.describe("floating tab bar on a phone", () => {
       .poll(async () => Math.round((await box(page, "[data-tab-pill]")).bottom))
       .toBe(viewport.height - BOTTOM_MARGIN);
   });
+
+  test("ends the installed app's page above it too", async ({ page }) => {
+    await open(page, "/dashboard");
+    await expect(page.getByText("Continue").first()).toBeVisible();
+    // Playwright cannot emulate display-mode: switching the browser-tab
+    // rules off leaves the installed app's locked, inner-scrolling shell.
+    await page.evaluate(() => {
+      const walk = (rules: CSSRuleList) => {
+        for (const rule of Array.from(rules)) {
+          if (
+            rule instanceof CSSMediaRule &&
+            rule.media.mediaText.includes("display-mode: browser")
+          ) {
+            rule.media.mediaText = rule.media.mediaText.replace(
+              "display-mode: browser",
+              "display-mode: fullscreen",
+            );
+          }
+          if ("cssRules" in rule) walk((rule as CSSGroupingRule).cssRules);
+        }
+      };
+      for (const sheet of Array.from(document.styleSheets))
+        walk(sheet.cssRules);
+    });
+    const viewport = page.viewportSize()!;
+    await expect
+      .poll(async () => Math.round((await box(page, "[data-tab-pill]")).bottom))
+      .toBe(viewport.height - BOTTOM_MARGIN);
+
+    // The page scrolls inside main, behind the pill, and ends above it.
+    await page
+      .locator(".app-shell-main")
+      .evaluate((main) => main.scrollTo(0, main.scrollHeight));
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const main = document.querySelector(".app-shell-main")!;
+          const bottom = main.getBoundingClientRect().bottom;
+          const items = [...main.querySelectorAll("a, button, p, li")].filter(
+            (item) => item.getBoundingClientRect().height > 0,
+          );
+          const last = items[items.length - 1].getBoundingClientRect();
+          const pill = document
+            .querySelector("[data-tab-pill]")!
+            .getBoundingClientRect();
+          return {
+            behind: Math.round(bottom) === window.innerHeight,
+            clear: last.bottom <= pill.top,
+          };
+        }),
+      )
+      .toEqual({ behind: true, clear: true });
+  });
 });
