@@ -251,7 +251,12 @@ function PracticeContent() {
 
       trackEvent({
         name: "practice_session_started",
-        properties: { level, turns },
+        properties: {
+          level: body.level,
+          turns: body.turns,
+          has_job_description: Boolean(body.jobDescription),
+          job_description_length: body.jobDescription?.length ?? 0,
+        },
       });
       toast.success(copy.panel.sessionCreated);
 

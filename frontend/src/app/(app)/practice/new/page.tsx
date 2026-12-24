@@ -26,6 +26,7 @@ import { useResume } from "@/lib/query/hooks/use-resume";
 import { useSessionQuota } from "@/lib/query/hooks/use-session-quota";
 import { useSessionsInfinite } from "@/lib/query/hooks/use-sessions-infinite";
 import { ApiError } from "@/lib/api/client";
+import { trackEvent } from "@/lib/analytics";
 import { queryKeys } from "@/lib/query/keys";
 import { cn } from "@/lib/utils";
 import type { CreateSessionInput, InterviewLevel } from "@/types/interview";
@@ -140,6 +141,15 @@ function NewSessionContent() {
       const { id } = await fetchWithAuth((token) =>
         interviewApi.createSession(body, token),
       );
+      trackEvent({
+        name: "practice_session_started",
+        properties: {
+          level: body.level,
+          turns: body.turns,
+          has_job_description: Boolean(body.jobDescription),
+          job_description_length: body.jobDescription?.length ?? 0,
+        },
+      });
       void queryClient.invalidateQueries({ queryKey: queryKeys.sessionQuota });
       router.push(`/interview/${id}`);
     } catch (err) {
