@@ -11,6 +11,24 @@ export const practice = {
   numberOfTurns: "Number of turns",
   increaseTurns: "Increase number of turns",
   decreaseTurns: "Decrease number of turns",
+  /** The optional target job on the practice setup. */
+  jobDescriptionField: {
+    label: "Target job (optional)",
+    helper:
+      "Paste the job description and the questions will follow its requirements.",
+    placeholder:
+      "E.g. Mid-level Backend Developer · Node.js, PostgreSQL, queues…\n\nPaste the whole posting: responsibilities, requirements, nice-to-haves.",
+    emptyHint: "No job? Questions follow your résumé.",
+    applied: "Questions will follow this job.",
+    clear: "Clear",
+    clearLabel: "Clear the job description",
+    paste: "Paste",
+    pasteLabel: "Paste the job description from the clipboard",
+    pasteFailed: "Couldn't read the clipboard. Paste into the field instead.",
+    /** Screen readers only, once, when the text gets close to the limit. */
+    nearLimit: (max: string) => `Close to the ${max} character limit.`,
+    limitReached: "Character limit reached.",
+  },
   jobDescription: "Job description (optional)",
   jobDescriptionPlaceholder:
     "Paste a job posting to tailor questions to a specific role…",
