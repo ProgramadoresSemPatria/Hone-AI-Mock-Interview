@@ -29,9 +29,6 @@ export const practice = {
     nearLimit: (max: string) => `Close to the ${max} character limit.`,
     limitReached: "Character limit reached.",
   },
-  jobDescription: "Job description (optional)",
-  jobDescriptionPlaceholder:
-    "Paste a job posting to tailor questions to a specific role…",
   jobDescriptionTooLong: (max: number) =>
     `Job description must be at most ${max} characters.`,
   notAuthenticated: "Not authenticated",

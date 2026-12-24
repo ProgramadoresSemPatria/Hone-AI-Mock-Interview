@@ -11,7 +11,6 @@ import {
   Loader2,
   AlertCircle,
   Dumbbell,
-  ChevronRight,
   ChevronUp,
   ChevronDown,
   MessageSquare,
@@ -45,6 +44,7 @@ import { trackEvent } from "@/lib/analytics";
 import { EndedEarlyBadge } from "@/features/interview/ended-early-badge";
 import { InterviewChat } from "@/features/interview/interview-chat";
 import { OpenInterviewDialog } from "@/features/interview/open-interview-dialog";
+import { JobDescriptionField } from "@/features/practice/job-description-field";
 import { useConfirmNewInterview } from "@/features/interview/use-confirm-new-interview";
 import { SessionQuotaNotice } from "@/features/session-quota/session-quota-notice";
 import { toDisplayTurns } from "@/features/interview/lib/display-turns";
@@ -114,7 +114,6 @@ function PracticeContent() {
     handleTurnsChange(Math.max(MIN_INTERVIEW_TURNS, turns - 1));
   }
   const [jobDescription, setJobDescription] = useState("");
-  const [showJobDescription, setShowJobDescription] = useState(false);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [isCreatingSession, setIsCreatingSession] = useState(false);
   const [sessionPendingDelete, setSessionPendingDelete] = useState<
@@ -494,42 +493,12 @@ function PracticeContent() {
               </div>
             </div>
 
-            {/* Optional job description */}
-            <div className="space-y-1.5">
-              <button
-                id="practice-job-description-label"
-                type="button"
-                onClick={() => setShowJobDescription((open) => !open)}
-                aria-expanded={showJobDescription}
-                aria-controls="practice-job-description"
-                className="flex min-h-11 w-full cursor-pointer items-center justify-between text-xs font-semibold text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2"
-              >
-                <span>{copy.jobDescription}</span>
-                <ChevronRight
-                  className={cn(
-                    "h-3.5 w-3.5 transition-transform",
-                    showJobDescription && "rotate-90",
-                  )}
-                />
-              </button>
-              {showJobDescription && (
-                <div className="space-y-1">
-                  <textarea
-                    id="practice-job-description"
-                    aria-labelledby="practice-job-description-label"
-                    value={jobDescription}
-                    onChange={(e) => setJobDescription(e.target.value)}
-                    placeholder={copy.jobDescriptionPlaceholder}
-                    rows={4}
-                    maxLength={MAX_JOB_DESCRIPTION_LENGTH}
-                    className="w-full resize-y rounded-2xl border border-border-hairline bg-paper-white px-3 py-2 text-base text-ink-black md:text-xs placeholder:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2"
-                  />
-                  <p className="text-right text-[10px] text-text-base">
-                    {jobDescription.length}/{MAX_JOB_DESCRIPTION_LENGTH}
-                  </p>
-                </div>
-              )}
-            </div>
+            {/* Optional target job: always open so people see it. */}
+            <JobDescriptionField
+              id="practice-job-description"
+              value={jobDescription}
+              onChange={setJobDescription}
+            />
 
             {/* Start New Session CTA */}
             <SessionQuotaNotice

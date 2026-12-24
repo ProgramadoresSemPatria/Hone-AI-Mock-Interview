@@ -28,9 +28,6 @@ export const practice: PracticeMessages = {
     nearLimit: (max: string) => `Perto do limite de ${max} caracteres.`,
     limitReached: "Limite de caracteres atingido.",
   },
-  jobDescription: "Descrição da vaga (opcional)",
-  jobDescriptionPlaceholder:
-    "Cole o anúncio de uma vaga para adaptar as perguntas a um cargo específico…",
   jobDescriptionTooLong: (max: number) =>
     `A descrição da vaga pode ter no máximo ${max} caracteres.`,
   notAuthenticated: "Sessão expirada. Entre novamente.",

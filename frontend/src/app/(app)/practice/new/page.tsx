@@ -18,6 +18,7 @@ import {
   setStoredInterviewTurns,
 } from "@/features/interview/lib/interview-setup-storage";
 import { OpenInterviewDialog } from "@/features/interview/open-interview-dialog";
+import { JobDescriptionField } from "@/features/practice/job-description-field";
 import { useConfirmNewInterview } from "@/features/interview/use-confirm-new-interview";
 import { SessionQuotaNotice } from "@/features/session-quota/session-quota-notice";
 import { interviewApi } from "@/lib/api/interview";
@@ -247,26 +248,12 @@ function NewSessionContent() {
         </AppCard>
       </fieldset>
 
-      <div className="space-y-1.5">
-        <label
-          htmlFor="job-description"
-          className="text-sm font-medium text-ink-black"
-        >
-          {copy.jobDescription}
-        </label>
-        <textarea
-          id="job-description"
-          value={jobDescription}
-          onChange={(e) => setJobDescription(e.target.value)}
-          placeholder={copy.jobDescriptionPlaceholder}
-          rows={5}
-          maxLength={MAX_JOB_DESCRIPTION_LENGTH}
-          className="w-full resize-y rounded-2xl border border-border-hairline bg-paper-white px-4 py-3 text-base text-ink-black md:text-sm placeholder:text-text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-jade focus-visible:ring-offset-2"
-        />
-        <p className="text-right text-xs text-text-base">
-          {jobDescription.length}/{MAX_JOB_DESCRIPTION_LENGTH}
-        </p>
-      </div>
+      <JobDescriptionField
+        id="job-description"
+        variant="page"
+        value={jobDescription}
+        onChange={setJobDescription}
+      />
 
       <SessionQuotaNotice
         id={NEW_SESSION_QUOTA_NOTICE_ID}
