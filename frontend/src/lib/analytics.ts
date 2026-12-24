@@ -1,7 +1,16 @@
 import posthog from "posthog-js";
 
 export type AnalyticsEvent =
-  | { name: "practice_session_started"; properties: { level: string; turns: number } }
+  | {
+      name: "practice_session_started";
+      // Never the job text itself: only whether one was given and its size.
+      properties: {
+        level: string;
+        turns: number;
+        has_job_description: boolean;
+        job_description_length: number;
+      };
+    }
   | { name: "interview_completed"; properties: { turns: number } }
   | { name: "interview_review_viewed"; properties: { source: "toggle" | "link" | "banner" } }
   | { name: "interview_feedback_submitted"; properties: { rating: "up" | "down"; has_comment: boolean } }
