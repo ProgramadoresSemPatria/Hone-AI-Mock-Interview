@@ -11,6 +11,23 @@ export const practice: PracticeMessages = {
   numberOfTurns: "Número de turnos",
   increaseTurns: "Aumentar o número de turnos",
   decreaseTurns: "Diminuir o número de turnos",
+  jobDescriptionField: {
+    label: "Vaga alvo (opcional)",
+    helper:
+      "Cole a descrição da vaga e as perguntas seguem os requisitos dela.",
+    placeholder:
+      "Ex.: Desenvolvedor(a) Backend Pleno · Node.js, PostgreSQL, filas…\n\nCole o anúncio inteiro: responsabilidades, requisitos e diferenciais.",
+    emptyHint: "Sem vaga, as perguntas seguem o currículo.",
+    applied: "As perguntas vão seguir esta vaga.",
+    clear: "Limpar",
+    clearLabel: "Limpar a descrição da vaga",
+    paste: "Colar",
+    pasteLabel: "Colar a descrição da vaga da área de transferência",
+    pasteFailed:
+      "Não deu para ler a área de transferência. Cole direto no campo.",
+    nearLimit: (max: string) => `Perto do limite de ${max} caracteres.`,
+    limitReached: "Limite de caracteres atingido.",
+  },
   jobDescription: "Descrição da vaga (opcional)",
   jobDescriptionPlaceholder:
     "Cole o anúncio de uma vaga para adaptar as perguntas a um cargo específico…",
