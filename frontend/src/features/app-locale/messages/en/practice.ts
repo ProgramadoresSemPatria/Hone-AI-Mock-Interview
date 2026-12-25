@@ -42,6 +42,10 @@ export const practice = {
     title: "Practice panel",
     toggleLabel: "practice settings and history",
     backToChat: "Back to chat",
+    /** Desktop: fold the panel into a slim rail so the chat gets the room. */
+    collapse: "Collapse panel",
+    expand: "Expand panel",
+    railLabel: "Practice panel shortcuts",
     activeResume: "Active CV",
     loadingResumes: "Loading CVs…",
     resumesLoadFailed: "Failed to load CVs",
