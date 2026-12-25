@@ -850,7 +850,7 @@ function PracticeContent() {
             </p>
           </div>
         ) : resolvedSessionId ? (
-          <div className="flex h-full flex-1 flex-col overflow-hidden px-3 pt-2 pb-2 sm:p-4 doc-scroll:h-auto doc-scroll:overflow-visible doc-scroll:pb-0">
+          <div className="flex h-full flex-1 flex-col overflow-hidden px-3 pt-2 pb-2 sm:p-4 lg:mx-auto lg:w-full lg:max-w-5xl doc-scroll:h-auto doc-scroll:overflow-visible doc-scroll:pb-0">
             <InterviewChat
               key={resolvedSessionId}
               sessionId={resolvedSessionId}
